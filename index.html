@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>EcoLoop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f7f6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2e7d32, #66bb6a);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    .container {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 20px auto;
+      width: 320px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    button {
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #2e7d32, #66bb6a);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 15px;
+    }
+
+    .stat-box {
+      background: #e8f5e9;
+      padding: 10px;
+      border-radius: 10px;
+      width: 30%;
+    }
+
+    footer {
+      margin-top: 30px;
+      padding: 15px;
+      background: #2e7d32;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>EcoLoop</h1>
+  <p>Smart Organic Waste Management Platform</p>
+</header>
+
+<!-- HOME -->
+<div id="home" class="container">
+  <h2>Turn Waste into Value 🌱</h2>
+  <p>Efficient collection • Sustainable processing • Clean energy</p>
+  <button onclick="show('login')">Get Started</button>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="container hidden">
+  <div class="card">
+    <h3>Login</h3>
+    <input placeholder="Phone Number">
+    <input placeholder="Password" type="password">
+    <button onclick="show('dashboard')">Login</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="container hidden">
+  <h2>Dashboard</h2>
+  
+  <div class="card">
+    <div class="stats">
+      <div class="stat-box">
+        <h4>50 kg</h4>
+        <p>Today</p>
+      </div>
+      <div class="stat-box">
+        <h4>850 kg</h4>
+        <p>Month</p>
+      </div>
+      <div class="stat-box">
+        <h4>₹3200</h4>
+        <p>Saved</p>
+      </div>
+    </div>
+
+    <button onclick="show('pickup')">Request Pickup</button>
+  </div>
+</div>
+
+<!-- PICKUP -->
+<div id="pickup" class="container hidden">
+  <div class="card">
+    <h3>Request Pickup</h3>
+    <input placeholder="Waste Amount (kg)">
+    <input placeholder="Pickup Time">
+    <button onclick="alert('Pickup Requested Successfully!')">Submit</button>
+  </div>
+</div>
+
+<footer>
+  <p>EcoLoop © Sustainable Future</p>
+</footer>
+
+<script>
+  function show(id) {
+    document.getElementById('home').classList.add('hidden');
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('dashboard').classList.add('hidden');
+    document.getElementById('pickup').classList.add('hidden');
+
+    document.getElementById(id).classList.remove('hidden');
+  }
+</script>
+
+</body>
+</html>
+
